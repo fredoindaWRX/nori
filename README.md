@@ -11,6 +11,6 @@ A starting point for NORI projects, development, and creator resources.
 ## Follow the builds
 
 - [FredoIndaWRX on YouTube](https://www.youtube.com/@fredoindaWRX)
-- [Nori Workshop on Discord](https://discord.gg/hzvbG3psG)
+- [Nori Workshop on Discord](https://discord.gg/RAXPHBhBQA)
 
 See each repository for its files, setup instructions, and usage terms.
