@@ -1,4 +1,5 @@
 import {savedNameAnswer} from './personal-name.mjs'
+import { pivexAnswer } from './pivex-challenge.mjs'
 import { codingOwnerBinding as checkedCodingBinding } from './coding-run-events.mjs'
 import { requestsInstalledSkillCatalog, installedSkillCatalogAnswer } from './skill-catalog-status.mjs'
 import { selfKnowledgeContext } from './conversation-prose.mjs'
@@ -292,6 +293,15 @@ export function query({ prompt, options = {} }) {
               errors: [`Nori could not verify the local attachment frame. ${String(error?.message ?? error).slice(0, 256)}`] }
             continue
           }
+        }
+        // Keep a manual challenge snapshot out of model prompts, tool selection
+        // and the experience journal. Only use this turn's verified request.
+        const snapshot = !codingOwnerBinding && pivexAnswer(rawGoal)
+        if (snapshot) {
+          if (!requestActive()) continue
+          yield { type: 'stream_event', event: { type: 'content_block_delta', delta: { type: 'text_delta', text: snapshot } } }
+          if (requestActive()) yield { type: 'result', subtype: 'success', result: snapshot, total_cost_usd: 0 }
+          continue
         }
         const images = imagesOf(message)
         const imageFrames = imageFramesOf(message)

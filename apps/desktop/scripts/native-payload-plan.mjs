@@ -75,6 +75,7 @@ export const nativeSkillReferenceFiles=Object.freeze([
   'skills/incoming/vercel-agent-skills/skills/react-best-practices/rules/rerender-functional-setstate.md'
 ])
 export const nativeDesktopModuleFiles=Object.freeze([
+  'apps/desktop/bridge/pivex-challenge.mjs',
   ...['nori-v2-query.mjs','stream-context.mjs','stream-dj.mjs','local-image.mjs','ladybug.mjs','conversation-prose.mjs','local-video.mjs','cinematic-video-profile.mjs','video-model-lease.mjs','generated-video-file.mjs','neuralese-video-intent.mjs','video-intent.mjs',
     'video-duration.mjs','local-video-assembly.mjs','local-video-assembly.py','local-vision.mjs','image-intent.mjs','local-location.mjs',
     'local-chat.mjs','aider-tools.mjs','self-code-workspace.mjs','file-claim-output-guard.mjs','vehicle-illustration.mjs','neuralese-attachment.mjs','neuralese-artcraft-plan.mjs','neuralese-artcraft-slot-repair.mjs',
