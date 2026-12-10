@@ -29,6 +29,7 @@ import { listLearnedMemory } from './nori-learning.mjs'
 import { createPcInfoTools } from './pc-info-tools.mjs'
 import { createPersonalFilesTools } from './personal-files-tools.mjs'
 import { createDocumentTools } from './document-tools.mjs'
+import { createStockTools } from './stock-tools.mjs'
 import { writeFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { promisify } from 'node:util'
@@ -261,7 +262,7 @@ export function oneLoopEnabled(environment = process.env) { return environment.N
 
 // Chooser intents served by the union agent catalog ('agent' = a multi-step
 // action, 'base' = the chooser failed, 'project' = Nori's own source folder).
-export const AGENT_TOOL_INTENTS = Object.freeze(new Set(['pcinfo', 'files', 'documents', 'agent', 'base', 'project']))
+export const AGENT_TOOL_INTENTS = Object.freeze(new Set(['pcinfo', 'files', 'documents', 'agent', 'base', 'project', 'stocks']))
 
 /** Union catalog for one agent turn: matched specialists first, then the base set. */
 export function createAgentTools({ intentGoal, toolIntent = null, browserTask = false, systemCommandTask = false, researchTask = false, signal, codeTools = null } = {}) {
@@ -271,6 +272,7 @@ export function createAgentTools({ intentGoal, toolIntent = null, browserTask = 
   let project = null
   try { project = createNoriProjectTools(installationPaths().noriRoot) } catch { /* No verified project root: its tools are simply not offered. */ }
   const families = []
+  if (toolIntent === 'stocks') families.push({ key: 'stocks', tools: createStockTools({ signal }) })
   // Coding in her own chat loop (owner, 2026-11-24): the project's read, edit and run tools come first.
   if (codeTools) families.push({ key: 'code', tools: codeTools })
   if (browserTask) families.push({ key: 'browser', tools: createBrowserTools({ signal, allowStartRequest: true }) })

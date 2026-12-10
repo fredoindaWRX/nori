@@ -77,7 +77,7 @@ export const nativeSkillReferenceFiles=Object.freeze([
 export const nativeDesktopModuleFiles=Object.freeze([
   ...['nori-v2-query.mjs','stream-context.mjs','stream-dj.mjs','local-image.mjs','ladybug.mjs','conversation-prose.mjs','local-video.mjs','cinematic-video-profile.mjs','video-model-lease.mjs','generated-video-file.mjs','neuralese-video-intent.mjs','video-intent.mjs',
     'video-duration.mjs','local-video-assembly.mjs','local-video-assembly.py','local-vision.mjs','image-intent.mjs','local-location.mjs',
-    'local-chat.mjs','aider-tools.mjs','self-code-workspace.mjs','file-claim-output-guard.mjs','vehicle-illustration.mjs','neuralese-attachment.mjs','neuralese-artcraft-plan.mjs','neuralese-artcraft-slot-repair.mjs',
+    'local-chat.mjs','stock-tools.mjs','aider-tools.mjs','self-code-workspace.mjs','file-claim-output-guard.mjs','vehicle-illustration.mjs','neuralese-attachment.mjs','neuralese-artcraft-plan.mjs','neuralese-artcraft-slot-repair.mjs',
     'screen-perception-contract.mjs','native-screen-text.mjs','screen-text-process.mjs',
     'response-profiles.mjs','nori-identity.mjs','nori-ui-commands.mjs','nori-school.mjs','nori-learning.mjs','rea-tools.mjs',
     'local-policy.mjs','native-runtime.mjs','son-status-output-guard.mjs','identity-output-guard.mjs','context-budget.mjs','installation-paths.mjs','neuralese-app-tools.mjs','local-app-store.mjs','artcraft-tools.mjs','artcraft-mcp-tools.mjs',
