@@ -10,7 +10,7 @@ import { NORI_TEXT_ENDPOINT } from './local-endpoint.mjs'
 // off at the token limit (finish=length): a truncated label is not a choice.
 const CHOICES = Object.freeze({ web_search: 'research', control_browser: 'browser',
   generate_image: 'image', check_pc: 'pcinfo', my_files: 'files', create_document: 'documents', run_program: 'system', about_nori: 'self',
-  multi_step: 'agent', project_files: 'project' })
+  multi_step: 'agent', project_files: 'project', stock_monitor: 'stocks' })
 // A bounded reason plus CHOOSER_MAX_TOKENS keeps the answer from ending mid-call.
 export const CHOOSER_MAX_TOKENS = 192
 const fn = (name, description) => ({ type: 'function', function: { name, description,
@@ -27,10 +27,11 @@ const TOOLS = [
   fn('run_program', 'Run a program or command, or change a setting or install something on the PC.'),
   fn('multi_step', 'A task needing several steps or tools together: find or look something up, then make, save, compare or summarize it (for example find my notes and turn them into a document).'),
   fn('project_files', 'Look through Nori\'s own project folder: her source code, skills or docs.'),
+  fn('stock_monitor', 'Use Nori\'s connected stock-monitoring workbench: saved watchlists, simulated quotes, paper portfolio, price alerts, monitor cycles or paper trades. The workbench uses simulated market data. Requests for actual live market prices or news use web_search; real-money broker actions are not supported.'),
 ]
 const SYSTEM = 'You route requests for Nori, a local desktop assistant. Call exactly one function. '
   + 'Choose answer_directly unless the latest user request clearly needs live web information, operating a website, a new image, '
-  + 'checking the PC, the user\'s own files, saving a new document file, running a program, Nori\'s own project files, or several of these steps together. Writing text in the chat itself is answer_directly. '
+  + 'checking the PC, the user\'s own files, saving a new document file, running a program, Nori\'s own project files, the connected stock watchlist/paper-trading workbench, or several of these steps together. Writing text in the chat itself is answer_directly. '
   + 'Route only the latest request. When it refers back to something an earlier reply found with a tool ("the second one", "that file", "more detail"), it needs that same kind of tool again.'
 const clipped = (value, limit) => { const text = String(value ?? '').replace(/\s+/g, ' ').trim(); return text.length > limit ? `${text.slice(0, limit)}…` : text }
 const textOf = turn => String(turn.text ?? turn.content)

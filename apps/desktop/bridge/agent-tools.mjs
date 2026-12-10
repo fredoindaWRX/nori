@@ -6,6 +6,7 @@ import { createNoriProjectTools } from './project-tools.mjs'
 import { createBrowserTools } from './browser-tools.mjs'
 import { createSystemTools } from './system-tools.mjs'
 import { createDocumentTools } from './document-tools.mjs'
+import { createStockTools } from './stock-tools.mjs'
 import { installationPaths } from './installation-paths.mjs'
 import { chooseToolIntent, chooserContext, referentialFollowUp } from './tool-intent.mjs'
 
@@ -33,6 +34,7 @@ export function createAgentTools({ intentGoal, toolIntent = null, browserTask = 
     // An unavailable verified root must not result in an invented path.
   }
   const families = []
+  if (toolIntent === 'stocks') families.push({ key: 'stocks', tools: (factories.stocks ?? createStockTools)({ signal }) })
   if (browserTask) families.push({ key: 'browser', tools: (factories.browser ?? createBrowserTools)({ signal, allowStartRequest: true }) })
   if (systemCommandTask || toolIntent === 'agent') families.push({ key: 'system', tools: (factories.system ?? createSystemTools)() })
   if (toolIntent === 'documents' || toolIntent === 'agent') families.push({ key: 'documents', tools: (factories.documents ?? createDocumentTools)() })
